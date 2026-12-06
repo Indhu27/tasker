@@ -24,7 +24,7 @@ Reality Check implements the six steps in the supplied problem statement: Gemini
    Copy-Item .env.example .env
    notepad .env
    ```
-   Fill in `GOOGLE_API_KEY`, `TINYFISH_API_KEY`, `LANGFUSE_PUBLIC_KEY`, and `LANGFUSE_SECRET_KEY`. Set `LANGFUSE_BASE_URL` to your Langfuse region or self-hosted URL. `GOOGLE_MODEL` is optional. Do not commit or share `.env`.
+   Fill in `GOOGLE_API_KEY`, `TINYFISH_API_KEY`, `LANGFUSE_PUBLIC_KEY`, and `LANGFUSE_SECRET_KEY`. Set `LANGFUSE_BASE_URL` to your Langfuse region or self-hosted URL. The default Gemini model is `gemini-3.5-flash-lite` using the ADK Interactions API; `GOOGLE_MODEL` is optional. Do not commit or share `.env`.
 4. Start the app:
    ```powershell
    .\.venv\Scripts\python.exe -m streamlit run app.py
@@ -56,7 +56,7 @@ Run the standard-library unit tests from the project root:
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-These cover deterministic date, URL, quote, fetch, and chronology checks plus the ADK input/output schemas. They mock no live services because none are called by this test suite.
+These cover deterministic date, URL, quote, fetch, and chronology checks; ADK schemas; and splitter parsing for JSON, fenced JSON, and Markdown bullet responses. No live services are called by this test suite.
 
 ## Record a non-billable UI walkthrough
 
@@ -68,7 +68,7 @@ With the app running locally, install the optional recording dependencies and Pl
 .\.venv\Scripts\python.exe record_demo.py
 ```
 
-This writes a 50-second, 1440×900 H.264 walkthrough to `recordings/RealityCheck-Demo.mp4`. It scrolls the local interface, animates focus and progress across all six stages, and includes on-screen captions explaining each step. The example claim is explicitly marked demo-only: the recording does not submit it, call paid research APIs, or show a live research verdict.
+This writes an 85-second, 1440×900 H.264 walkthrough to `recordings/RealityCheck-Demo.mp4`. It scrolls the local interface, animates focus and progress across all six stages, and includes on-screen captions explaining each step. The example claim is explicitly marked demo-only: the recording does not submit it, call paid research APIs, or show a live research verdict.
 
 ## Limitations
 

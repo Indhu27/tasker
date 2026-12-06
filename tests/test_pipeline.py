@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 from datetime import date
 
-from agent import ClaimBreakdown, VerdictReport
+from agent import ClaimBreakdown, VerdictReport, parse_claim_breakdown
 from pipeline import _is_http_url, parse_date, verify_ledger
 
 
@@ -130,6 +130,19 @@ class VerifyLedgerTests(unittest.TestCase):
 class AgentSchemaTests(unittest.TestCase):
     def test_claim_breakdown_accepts_empty_claim_result(self) -> None:
         self.assertEqual(ClaimBreakdown.model_validate({"statements": []}).statements, [])
+
+    def test_claim_breakdown_accepts_markdown_bullet_from_gemini(self) -> None:
+        raw = "- On March 11, 2020, the WHO declared COVID-19 a pandemic."
+        parsed = parse_claim_breakdown(raw)
+        self.assertEqual(parsed.statements, ["On March 11, 2020, the WHO declared COVID-19 a pandemic."])
+
+    def test_claim_breakdown_accepts_fenced_json(self) -> None:
+        raw = '```json\n{"statements": ["First claim.", "Second claim."]}\n```'
+        self.assertEqual(parse_claim_breakdown(raw).statements, ["First claim.", "Second claim."])
+
+    def test_claim_breakdown_rejects_unstructured_response(self) -> None:
+        with self.assertRaisesRegex(ValueError, "neither a ClaimBreakdown JSON object"):
+            parse_claim_breakdown("I think the claim might be about history.")
 
     def test_verdict_schema_accepts_allowed_label_and_flags(self) -> None:
         report = VerdictReport.model_validate({

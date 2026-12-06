@@ -76,6 +76,24 @@ Build the demo described in the reference slides: take a claim through splitting
 - No API calls, network research, or video recording were performed for this test task.
 - Added the test command and coverage summary to README.
 
+### 2026-12-06 — Recorded extended walkthrough
+- Extended `record_demo.py` to an 85-second guided walkthrough, with longer stage explanations and visible transitions through the six pipeline cards.
+- Recorded the local Streamlit UI at 1440x900 with animated active-card emphasis, a moving progress bar, scrolling, and explanatory captions.
+- Verified the MP4 is H.264 and 84.96 seconds; inspected a frame showing the animated Trace highlight and matching caption.
+- No claim was submitted and no Google, TinyFish, or Langfuse calls were made. Updated README's duration description.
+
+### 2026-12-06 — Updated Gemini model/API after live-run error
+- Diagnosed the reported 404: the local `.env` selected `gemini-2.5-flash`, which Google now marks unavailable to this project and recommends replacing with `gemini-3.5-flash-lite`.
+- Updated the local `GOOGLE_MODEL`, the code default, and the Streamlit model display to `gemini-3.5-flash-lite`.
+- Configured both ADK agents to use the ADK `Gemini` adapter with `use_interactions_api=True`; installed Google ADK 2.11 supports this option. Updated README setup guidance.
+- Did not retry the claim pipeline, so no Gemini/TinyFish research calls or additional charges were started. Restart Streamlit before retrying so it reloads `.env` and the changed agents.
+
+### 2026-12-06 — Made claim splitting tolerant of Markdown output
+- The user's next run reached Gemini but failed when the Split agent returned a Markdown bullet instead of JSON, causing `ClaimBreakdown` JSON validation to stop the pipeline before TinySet.
+- Added `parse_claim_breakdown`: it accepts valid JSON (including fenced JSON) or a Markdown bullet/numbered list, and reports a clear error for unstructured output. Updated `run_split` to use it.
+- Added regression cases for bullet output, fenced JSON, and unstructured output. All 16 offline unit tests pass.
+- No live model or TinyFish calls were made for this fix. Restart Streamlit and retry the claim; later TinyFish steps may incur the cost shown in the app.
+
 ## Next steps
 1. Create `.env` from `.env.example` and fill in Google, TinyFish, and Langfuse credentials.
 2. Install with the PowerShell commands in `README.md` and start Streamlit.

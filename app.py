@@ -47,7 +47,7 @@ from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
-from agent import ClaimBreakdown, VerdictReport, split_agent, verdict_agent
+from agent import VerdictReport, parse_claim_breakdown, split_agent, verdict_agent
 from pipeline import build_repeat_ledger, fetch_source_pages, parse_date, trace_to_source, verify_ledger
 
 st.markdown(
@@ -108,7 +108,7 @@ async def run_adk(agent: Any, prompt: str, session_id: str) -> str:
 
 def run_split(claim: str, session_id: str) -> list[str]:
     raw = asyncio.run(run_adk(split_agent, claim, session_id))
-    parsed = ClaimBreakdown.model_validate_json(raw)
+    parsed = parse_claim_breakdown(raw)
     return [statement.strip() for statement in parsed.statements if statement.strip()]
 
 
@@ -310,7 +310,7 @@ if st.session_state.get("last_result"):
 
 with st.sidebar:
     st.markdown("### Pipeline configuration")
-    st.write(f"Gemini model: `{os.getenv('GOOGLE_MODEL', 'gemini-2.5-flash')}`")
+    st.write(f"Gemini model: `{os.getenv('GOOGLE_MODEL', 'gemini-3.5-flash-lite')}`")
     st.write("TinyResearch mode: `deep`")
     st.write("Observability: Langfuse · OpenInference ADK instrumentation")
     st.markdown("---")

@@ -1,4 +1,4 @@
-"""Record a 50-second, non-billable Reality Check product walkthrough."""
+"""Record an 85-second, non-billable Reality Check product walkthrough."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ OUT = ROOT / "recordings" / "RealityCheck-Demo.mp4"
 CHROME = Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
 URL = "http://127.0.0.1:8501"
 WIDTH, HEIGHT = 1440, 900
-DURATION = 50
+DURATION = 85
 
 
 def main() -> None:
@@ -77,24 +77,24 @@ def main() -> None:
                 [title, explanation],
             )
 
-            # Timed segments total exactly 50 seconds. Trim the initial app load.
-            caption("REALITY CHECK", "Paste a claim. Follow its wording back through the pages that repeated it.")
+            # Timed segments total exactly 85 seconds. Trim the initial app load.
+            caption("REALITY CHECK", "A guided tour of the claim-to-source workflow: see how repeated wording can be checked against its earliest available source.")
             page.evaluate("window.scrollTo({top:0,behavior:'smooth'})")
-            page.wait_for_timeout(5000)
+            page.wait_for_timeout(8000)
 
-            caption("START WITH A CLAIM", "This example text is only for the walkthrough. It is not submitted for research.")
+            caption("START WITH A CLAIM", "The form accepts a claim to investigate. This walkthrough uses a clearly labeled example and does not submit it.")
             textarea = page.locator("textarea").first
             textarea.scroll_into_view_if_needed()
-            textarea.fill("DEMO ONLY — replace this with a real, sourced claim before running a fact check.")
-            page.wait_for_timeout(6000)
+            textarea.fill("DEMO ONLY - replace this with a real, sourced claim before running a fact check.")
+            page.wait_for_timeout(10000)
 
             titles = [
-                ("01 · SPLIT", "Google ADK breaks a long claim into smaller statements that can be checked separately."),
-                ("02 · LEDGER", "TinySet gathers repeated pages into a ledger with publisher, date, wording, and link."),
-                ("03 · TRACE", "TinyResearch follows citations toward the earliest available primary source."),
-                ("04 · VERIFY", "Python checks whether quotes appear, links load, and source dates are in order."),
-                ("05 · VERDICT", "Gemini compares the evidence and labels wording that was rounded, changed, or misquoted."),
-                ("06 · SHOW", "The timeline is designed to expose evidence and model or tool activity for review."),
+                ("01 | SPLIT", "Google ADK separates a compound claim into smaller factual statements, each of which can be checked on its own."),
+                ("02 | LEDGER", "TinySet collects pages that repeat the claim and records each publisher, publication date, exact wording, and URL."),
+                ("03 | TRACE", "TinyResearch follows the pages' citations toward the earliest available primary source and returns a cited research brief."),
+                ("04 | VERIFY", "Python checks quoted wording against fetched page text, confirms pages returned text, and checks publication-date order."),
+                ("05 | VERDICT", "Gemini reviews the research and verification evidence, then classifies wording as matching, rounded, changed, or misquoted."),
+                ("06 | SHOW", "Streamlit presents the stage timeline, source trail, change flags, and Langfuse observability for the run."),
             ]
             for index, (title, explanation) in enumerate(titles):
                 card = cards.nth(index)
@@ -104,13 +104,13 @@ def main() -> None:
                   document.getElementById('demo-progress').style.width=((index+1)/6*100)+'%';
                 }""", index)
                 caption(title, explanation)
-                page.wait_for_timeout(5500)
+                page.wait_for_timeout(8000)
 
             page.evaluate("document.querySelectorAll('.rc-step').forEach(el=>el.classList.remove('demo-focus'))")
             page.evaluate("window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})")
             page.evaluate("document.getElementById('demo-progress').style.width='100%'")
-            caption("BEFORE A LIVE RUN", "Review the displayed cost and configure Google, TinyFish, and Langfuse keys. This video runs no APIs and shows no research verdict.")
-            page.wait_for_timeout(6000)
+            caption("BEFORE A LIVE RUN", "Review the displayed cost estimate, configure Google, TinyFish, and Langfuse keys, and inspect the evidence yourself. No APIs are called and no live verdict appears in this video.")
+            page.wait_for_timeout(19000)
 
             video = page.video
             context.close()
