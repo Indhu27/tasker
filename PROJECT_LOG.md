@@ -52,6 +52,30 @@ Build the demo described in the reference slides: take a claim through splitting
 - Created commit `15543c1` (`Build Reality Check six-step research pipeline`) and pushed `main` to `origin/main` successfully.
 - Initial Git metadata writes were blocked by workspace permissions and Git's safe-directory check; completed them with the approved elevated Git operation using a per-command safe-directory setting.
 
+### 2026-12-06 — Recorded platform walkthrough
+- Confirmed the local Streamlit server was healthy, Chrome was installed, and no screen-recording dependencies were available.
+- Installed Playwright and imageio-ffmpeg into `.venv`; downloaded Playwright's 1.6 MB ffmpeg helper after browser video recording reported it missing.
+- Added `record_demo.py`, optional `requirements-video.txt`, and README instructions. Added `recordings/` to `.gitignore` so the generated video is not committed accidentally.
+- Recorded the actual Streamlit UI at 1440×900 and exported `recordings/RealityCheck-Demo.mp4` in H.264, 17.28 seconds. Reviewed a captured frame to confirm the six-step UI, cost notice, and setup state are visible.
+- The recording types a non-factual sample string into the input only; it does not submit the form, start Gemini/TinyFish/Langfuse calls, expose `.env`, or incur research charges.
+
+### 2026-12-06 — Actual claim test requested
+- Rechecked `.env` without printing values: Google and TinyFish keys are configured, but Langfuse public/secret keys remain placeholders; Streamlit is not currently running.
+- No claim was submitted and no external API calls or charges were initiated. Asked the user to fill Langfuse credentials locally, choose/provide a factual claim, and authorize one full-mode run (estimated up to $3 TinyFish plus possible Gemini charges) before testing.
+
+### 2026-12-06 — Produced 50-second annotated walkthrough
+- Reworked `record_demo.py` to capture a timed 50-second walkthrough of the running Streamlit app at 1440x900.
+- Added a persistent progress HUD, animated active-stage card and progress bar, smooth page scrolling, and readable captions that explain all six pipeline stages.
+- Used an explicitly labeled demo-only claim and did not submit the form or call Google, TinyFish, or Langfuse APIs. The closing caption explains setup and that no live verdict is shown.
+- Exported `recordings/RealityCheck-Demo.mp4` as H.264. Inspected a mid-video frame and confirmed the Trace card highlight, explanatory caption, interface, and demo state are visible. The encoded duration is 49.96 seconds.
+- Updated README recording instructions to describe the new walkthrough. No credentials were printed or changed.
+
+### 2026-12-06 — Added offline unit tests
+- Added `tests/test_pipeline.py` with 13 standard-library `unittest` cases for date parsing, HTTP URL validation, quote verification, fetch failures, missing dates, citation handling, and chronological ordering; also covered claim/verdict schema validation and invalid verdict rejection.
+- Ran `.\\.venv\\Scripts\\python.exe -m unittest discover -s tests -v` from the workspace; all 13 tests passed in 0.056 seconds.
+- No API calls, network research, or video recording were performed for this test task.
+- Added the test command and coverage summary to README.
+
 ## Next steps
 1. Create `.env` from `.env.example` and fill in Google, TinyFish, and Langfuse credentials.
 2. Install with the PowerShell commands in `README.md` and start Streamlit.

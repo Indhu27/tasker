@@ -48,6 +48,28 @@ The UI displays an estimated maximum and asks for confirmation before the billab
 
 Langfuse receives ADK model/tool traces and spans for TinySet, TinyResearch, and TinyFetch. It may contain the claim, prompts, and retrieved evidence; use a project you control and check its retention/access settings.
 
+## Offline tests
+
+Run the standard-library unit tests from the project root:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+These cover deterministic date, URL, quote, fetch, and chronology checks plus the ADK input/output schemas. They mock no live services because none are called by this test suite.
+
+## Record a non-billable UI walkthrough
+
+With the app running locally, install the optional recording dependencies and Playwright's ffmpeg helper once:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-video.txt
+.\.venv\Scripts\python.exe -m playwright install ffmpeg
+.\.venv\Scripts\python.exe record_demo.py
+```
+
+This writes a 50-second, 1440×900 H.264 walkthrough to `recordings/RealityCheck-Demo.mp4`. It scrolls the local interface, animates focus and progress across all six stages, and includes on-screen captions explaining each step. The example claim is explicitly marked demo-only: the recording does not submit it, call paid research APIs, or show a live research verdict.
+
 ## Limitations
 
 TinySet may return fewer rows than requested. A failed fetch, a quote that does not match, or a missing date is shown as a gap; it cannot support the verdict. A search that does not find an original source does not prove the claim false. Review the linked source pages before presenting a result.
