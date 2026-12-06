@@ -45,6 +45,13 @@ Build the demo described in the reference slides: take a claim through splitting
 - Started the app at `http://127.0.0.1:8501` and confirmed Streamlit's local `/_stcore/health` endpoint returned `ok`.
 - No key values were displayed or written to the log. No external Gemini, TinyFish, or Langfuse run was started because the Langfuse entries are placeholders.
 
+### 2026-12-06 — Committed and pushed to GitHub
+- User requested publishing the project to `https://github.com/Indhu27/tasker` and supplied a GitHub token in chat. Did not copy or use that token; used the already-configured GitHub CLI/Git credential helper instead. Recommended revoking the pasted token because it should be treated as exposed.
+- Confirmed the destination is public and empty. The workspace was not previously a Git repository, so initialized a new `main` branch and added the requested GitHub remote.
+- Staged the app, docs, requirements, log, and three source slides. Verified `.env` is ignored and not staged, `.venv` is ignored, and no GitHub-token pattern appears in staged text.
+- Created commit `15543c1` (`Build Reality Check six-step research pipeline`) and pushed `main` to `origin/main` successfully.
+- Initial Git metadata writes were blocked by workspace permissions and Git's safe-directory check; completed them with the approved elevated Git operation using a per-command safe-directory setting.
+
 ## Next steps
 1. Create `.env` from `.env.example` and fill in Google, TinyFish, and Langfuse credentials.
 2. Install with the PowerShell commands in `README.md` and start Streamlit.
